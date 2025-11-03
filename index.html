@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="CxTrauma - Solicita tu orden gratuita de resonancia magnética en la Quinta Región de Chile">
-    <title>CxTrauma - Orden Gratuita de Resonancia Magnética</title>
+    <meta name="description" content="CxTrauma - Solicita tu orden gratuita de exámenes médicos: resonancia magnética, radiografías, ecografías, TAC y más en la Quinta Región de Chile">
+    <title>CxTrauma - Órdenes Médicas Gratuitas | Resonancia, Radiografía, Ecografía y TAC</title>
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="styles.css">
@@ -35,10 +35,10 @@
         <div class="container">
             <div class="hero-content">
                 <div class="hero-text">
-                    <h2 class="hero-title">Orden Gratuita de Resonancia Magnética</h2>
+                    <h2 class="hero-title">Órdenes Médicas Gratuitas</h2>
                     <p class="hero-subtitle">
-                        Solicita tu orden médica sin costo y elige el centro que prefieras.
-                        Atención profesional y rápida, sin costos ocultos.
+                        Solicita tu orden médica sin costo: resonancia magnética, radiografías, ecografías, TAC y más.
+                        Elige el centro que prefieras. Atención profesional y rápida, sin costos ocultos.
                     </p>
                 </div>
             </div>
@@ -182,7 +182,7 @@
                                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
                                 <polyline points="22 4 12 14.01 9 11.01"/>
                             </svg>
-                            <p>Tu solicitud ha sido enviada. Pronto recibirás tu orden médica digital firmada por un especialista.</p>
+                            <p>Tu solicitud ha sido enviada exitosamente. Pronto recibirás tu orden médica digital firmada por un especialista certificado.</p>
                         </div>
 
                         <form id="order-form" class="order-form">
@@ -236,6 +236,19 @@
                                     required
                                     placeholder="correo@ejemplo.com"
                                 >
+                                <span class="form-error"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="exam-type" class="form-label">Tipo de Examen *</label>
+                                <select id="exam-type" name="examType" class="form-input" required>
+                                    <option value="">Seleccione el tipo de examen</option>
+                                    <option value="resonancia-magnetica">Resonancia Magnética</option>
+                                    <option value="radiografia">Radiografía</option>
+                                    <option value="ecografia">Ecografía</option>
+                                    <option value="tac-scanner">TAC/Scanner</option>
+                                    <option value="otros">Otros Exámenes</option>
+                                </select>
                                 <span class="form-error"></span>
                             </div>
 
@@ -738,7 +751,7 @@
                 <div class="footer-section">
                     <h5 class="footer-title">CxTrauma</h5>
                     <p class="footer-text">
-                        Facilitando el acceso a órdenes médicas de resonancia magnética en la Quinta Región de Chile.
+                        Facilitando el acceso a órdenes médicas gratuitas de exámenes traumatológicos en la Quinta Región de Chile.
                     </p>
                 </div>
                 <div class="footer-section">

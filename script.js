@@ -307,6 +307,7 @@ phoneInput.addEventListener('focus', (e) => {
 // Clear errors on input
 document.getElementById('full-name').addEventListener('input', () => clearError('full-name'));
 document.getElementById('email').addEventListener('input', () => clearError('email'));
+document.getElementById('exam-type').addEventListener('change', () => clearError('exam-type'));
 document.getElementById('center').addEventListener('change', () => clearError('center'));
 
 // ========================================
@@ -317,7 +318,7 @@ orderForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     // Clear all errors
-    ['full-name', 'rut', 'phone', 'email', 'center'].forEach(clearError);
+    ['full-name', 'rut', 'phone', 'email', 'exam-type', 'center'].forEach(clearError);
 
     // Get form values
     const formData = {
@@ -325,6 +326,7 @@ orderForm.addEventListener('submit', async (e) => {
         rut: document.getElementById('rut').value.trim(),
         phone: document.getElementById('phone').value.trim(),
         email: document.getElementById('email').value.trim(),
+        examType: document.getElementById('exam-type').value,
         center: document.getElementById('center').value
     };
 
@@ -355,6 +357,12 @@ orderForm.addEventListener('submit', async (e) => {
         isValid = false;
     }
 
+    // Validate exam type
+    if (!formData.examType) {
+        showError('exam-type', 'Por favor seleccione el tipo de examen');
+        isValid = false;
+    }
+
     // Validate center
     if (!formData.center) {
         showError('center', 'Por favor seleccione un centro médico');
@@ -380,9 +388,19 @@ orderForm.addEventListener('submit', async (e) => {
     // Get center information
     const selectedCenter = MEDICAL_CENTERS.find(c => c.id === formData.center);
 
+    // Map exam type value to readable name
+    const examTypeNames = {
+        'resonancia-magnetica': 'Resonancia Magnética',
+        'radiografia': 'Radiografía',
+        'ecografia': 'Ecografía',
+        'tac-scanner': 'TAC/Scanner',
+        'otros': 'Otros Exámenes'
+    };
+
     // Prepare data for submission
     const submissionData = {
         ...formData,
+        examTypeName: examTypeNames[formData.examType] || formData.examType,
         centerName: selectedCenter.name,
         centerLocation: selectedCenter.location,
         doctor: selectedCenter.doctor,
@@ -399,6 +417,9 @@ orderForm.addEventListener('submit', async (e) => {
     console.log(`  RUT: ${submissionData.rut}`);
     console.log(`  Teléfono: ${submissionData.phone}`);
     console.log(`  Email: ${submissionData.email}`);
+    console.log('');
+    console.log('Examen Solicitado:');
+    console.log(`  Tipo: ${submissionData.examTypeName}`);
     console.log('');
     console.log('Centro Médico Seleccionado:');
     console.log(`  Centro: ${submissionData.centerName}`);
@@ -438,7 +459,7 @@ function resetForm() {
     document.getElementById('success-message').style.display = 'none';
 
     // Clear all errors
-    ['full-name', 'rut', 'phone', 'email', 'center'].forEach(clearError);
+    ['full-name', 'rut', 'phone', 'email', 'exam-type', 'center'].forEach(clearError);
 }
 
 // ========================================
